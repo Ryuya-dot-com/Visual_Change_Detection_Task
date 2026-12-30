@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <title>Visual Change Detection Task</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="task.js"></script>
+  <script defer src="archive.js"></script>
+  <script defer src="excel.js"></script>
+  <script defer src="strings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17v-1.5a7 7 0 1 1 6 0V17zm1 4h4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 5a1 1 0 0 1 1.5-.85l12 7a1 1 0 0 1 0 1.7l-12 7A1 1 0 0 1 6 19z"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img alt="" src="mark.svg" width="36" height="36">Working Memory</div>
+      <div id="language" role="group" aria-label="Language / 言語">
+        <button type="button" lang="en" aria-pressed="false">English</button>
+        <button type="button" lang="ja" aria-pressed="true">日本語</button>
+      </div>
+      <span id="phase" hidden></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home">
+      <div class="setup">
+        <h1>Visual Change Detection Task</h1>
+        <p class="lead" data-text="lead"></p>
+        <div class="facts">
+          <span><svg aria-hidden="true"><use href="#clock"/></svg><span data-text="duration"></span></span>
+          <span><svg aria-hidden="true"><use href="#layers"/></svg><span data-text="length"></span></span>
+        </div>
+        <form id="setup" autocomplete="off">
+          <label for="participant" data-text="participant"></label>
+          <div class="field">
+            <input id="participant" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,31}" spellcheck="false" autocapitalize="off" aria-describedby="help">
+            <button type="button" id="generate"><svg aria-hidden="true"><use href="#refresh"/></svg></button>
+          </div>
+          <small id="help" data-text="help"></small>
+          <div class="actions">
+            <button class="primary" id="start"><span data-text="start"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="demo" type="submit"><svg aria-hidden="true"><use href="#play"/></svg><span data-text="demoButton"></span></button>
+          </div>
+        </form>
+      </div>
+      <aside class="example">
+        <h2><svg aria-hidden="true"><use href="#bulb"/></svg><span data-text="example"></span></h2>
+        <div class="diagram">
+          <div><div id="first" class="mini" aria-hidden="true"></div><span data-text="first"></span></div>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+          <div><div id="second" class="mini" aria-hidden="true"></div><span data-text="second"></span></div>
+        </div>
+        <p data-text="caption"></p>
+      </aside>
+    </section>
+    <section id="stage" hidden tabindex="-1"></section>
+  </main>
+  <footer class="wrap"><svg aria-hidden="true"><use href="#lock"/></svg><span data-text="privacy"></span></footer>
+  <section id="trial" hidden>
+    <div id="field" aria-hidden="true">
+      <div id="sample"></div>
+      <div id="test"></div>
+      <i class="cross"></i>
+    </div>
+    <div id="choices">
+      <button data-change="false"><kbd>F</kbd><span data-text="same"></span></button>
+      <button data-change="true"><kbd>J</kbd><span data-text="different"></span></button>
+    </div>
+  </section>
+</body>
+</html>
